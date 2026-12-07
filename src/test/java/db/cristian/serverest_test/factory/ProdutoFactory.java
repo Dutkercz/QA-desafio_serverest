@@ -26,10 +26,13 @@ public class ProdutoFactory {
 
     @DataProvider(name = "validProductRequest")
     public Object[][] validProductRequest(){
-        var productRequest = new ProdutoRequest("P_qa_db_" + UUID.randomUUID(),
-                                                99,
-                                                "Produto_test",
-                                                50 );
-        return new Object[][] {{productRequest}};
+        return new Object[][] {{produtoValido()}};
+    }
+
+    public static ProdutoRequest produtoValido() {
+        return new ProdutoRequest("P_qa_db_" + UUID.randomUUID(),
+                                  99,
+                                  "Produto_test",
+                                  50);
     }
 }
