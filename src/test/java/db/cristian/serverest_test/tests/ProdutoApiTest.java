@@ -6,7 +6,6 @@ import db.cristian.serverest_test.factory.UsuarioFactory;
 import db.cristian.serverest_test.models.request.LoginRequest;
 import db.cristian.serverest_test.models.request.ProdutoRequest;
 import io.restassured.http.ContentType;
-import io.restassured.response.ValidatableResponse;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -15,7 +14,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import static io.restassured.RestAssured.given;
-import static io.restassured.RestAssured.when;
 import static org.hamcrest.Matchers.*;
 
 public class ProdutoApiTest extends BaseApiTestSetup {
@@ -95,7 +93,7 @@ public class ProdutoApiTest extends BaseApiTestSetup {
     }
 
     @Test(description = "Deve lançar exceção quando for passado um valor com casas decimais no query param 'preco' ")
-    public void naoDeveCadastrarProdutoPreco(){
+    public void naoDeveBuscarProdutoPrecoInvalido(){
         given()
                 .spec(publicSpec)
                 .queryParam("preco", 22.5555)
@@ -211,7 +209,8 @@ public class ProdutoApiTest extends BaseApiTestSetup {
 
     @Test(dataProvider = "camposObrigatoriosAusentes", dataProviderClass = ProdutoFactory.class,
         description = "Testa todos os campos de POST para produtos, enviando um NULL e esperando um status code 400")
-    public void naoDeveCadastrarProdutoComCamposNull(ProdutoRequest payload, String campoComErro, String expectedMessage){
+    public void naoDeveCadastrarProdutoComCamposInvalidos(ProdutoRequest payload, String campoComErro,
+                                                    String expectedMessage){
         given()
                 .spec(authSpec)
                 .body(payload)

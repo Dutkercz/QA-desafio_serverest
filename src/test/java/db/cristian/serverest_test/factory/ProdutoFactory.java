@@ -21,6 +21,10 @@ public class ProdutoFactory {
                  "descricao", "descricao é obrigatório"},
                 {new ProdutoRequest(nameValido, 50, "Descricao", null),
                  "quantidade","quantidade é obrigatório"},
+                {new ProdutoRequest(nameValido, 50, "Descricao", -10),
+                 "quantidade","quantidade deve ser maior ou igual a 0"},
+                {new ProdutoRequest(nameValido, 50, " ", 10),
+                 "descricao","descricao não pode ficar em branco"},
         };
     }
 
