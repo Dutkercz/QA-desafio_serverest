@@ -4,6 +4,7 @@ import db.cristian.serverest_test.models.request.ProdutoRequest;
 import org.testng.annotations.DataProvider;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class ProdutoFactory {
 
@@ -19,13 +20,13 @@ public class ProdutoFactory {
                 {new ProdutoRequest(nameValido, 50, null, 10),
                  "descricao", "descricao é obrigatório"},
                 {new ProdutoRequest(nameValido, 50, "Descricao", null),
-                 "quantidade","quantidade é obrigatório"}
+                 "quantidade","quantidade é obrigatório"},
         };
     }
 
     @DataProvider(name = "validProductRequest")
     public Object[][] validProductRequest(){
-        var productRequest = new ProdutoRequest("P_qa_db_" + LocalDateTime.now(),
+        var productRequest = new ProdutoRequest("P_qa_db_" + UUID.randomUUID(),
                                                 99,
                                                 "Produto_test",
                                                 50 );
